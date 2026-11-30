@@ -1,76 +1,97 @@
-function FAQ() {
+import { Accordion } from "@chakra-ui/react";
+
+export function FAQ() {
+  const faqItems = [
+    {
+      value: "faq-1",
+      question: "Q: What makes XYZ Company's products so unique?",
+      answer:
+        "A: At XYZ Company, we pride ourselves on innovation and cutting-edge technology. Our products are crafted with a perfect blend of creativity and functionality, setting them apart from the competition. We constantly strive to push the boundaries of what's possible to deliver a truly exceptional user experience.",
+    },
+    {
+      value: "faq-2",
+      question:
+        "Q: How does XYZ Company contribute to sustainability and environmental conservation?",
+      answer:
+        "A: XYZ Company is committed to environmental responsibility. We implement eco-friendly practices throughout our production process, from sourcing materials to manufacturing. Our dedication to sustainability extends beyond our products, as we actively engage in initiatives to reduce our carbon footprint and promote a greener future.",
+    },
+    {
+      value: "faq-3",
+      question:
+        "Q: What kind of support can customers expect from XYZ Company's customer service team?",
+      answer:
+        "A: At XYZ Company, customer satisfaction is our top priority. Our dedicated support team is available 24/7 to address any inquiries or concerns you may have. Whether you need assistance with product usage, troubleshooting, or general information, our knowledgeable and friendly customer service representatives are always ready to provide prompt and effective support.",
+    },
+    {
+      value: "faq-4",
+      question: "Q: How does XYZ Company stay ahead of industry trends?",
+      answer:
+        "A: XYZ Company stays at the forefront of industry trends through continuous research and development. We invest heavily in staying ahead of the curve, monitoring market dynamics, and actively seeking feedback from our customers. By embracing innovation and staying agile, we ensure that our products and services evolve to meet the ever-changing needs of our dynamic customer base.",
+    },
+    {
+      value: "faq-5",
+      question:
+        "Q: Can you tell us about XYZ Company's commitment to community involvement?",
+      answer:
+        "A: XYZ Company is deeply committed to giving back to the communities we serve. We actively engage in philanthropic initiatives, supporting local charities and community projects. Additionally, we encourage our employees to participate in volunteer programs, fostering a culture of social responsibility. By being actively involved in the community, we aim to make a positive impact beyond the products and services we offer.",
+    },
+  ];
+
   return (
-    <section id="faq">
-      <h1>FAQ (คำถามที่พบบ่อย)</h1>
-      <ul>
-        <li>
-          <strong>Q: What makes XYZ Company's products so unique?</strong>
-          <br />
-          A: At XYZ Company, we pride ourselves on innovation and cutting-edge
-          technology. Our products are crafted with a perfect blend of
-          creativity and functionality, setting them apart from the competition.
-          We constantly strive to push the boundaries of what's possible to
-          deliver a truly exceptional user experience.
-        </li>
+    <section
+      id="faq"
+      style={{
+        backgroundColor: "#424242",
+        color: "white",
+        minHeight: "100vh",
+        padding: "75px 8.5%",
+      }}
+    >
+      <h1
+        style={{
+          textAlign: "center",
+          fontSize: "28px",
+          fontWeight: "400",
+          marginBottom: "44px",
+        }}
+      >
+        FAQ (คำถามที่พบบ่อย)
+      </h1>
 
-        <li>
-          <strong>
-            Q: How does XYZ Company contribute to sustainability and
-            environmental conservation?
-          </strong>
-          <br />
-          A: XYZ Company is committed to environmental responsibility. We
-          implement eco-friendly practices throughout our production process,
-          from sourcing materials to manufacturing. Our dedication to
-          sustainability extends beyond our products, as we actively engage in
-          initiatives to reduce our carbon footprint and promote a greener
-          future.
-        </li>
+      <Accordion.Root collapsible defaultValue={["faq-1"]} width="100%">
+        {faqItems.map((item) => (
+          <Accordion.Item
+            key={item.value}
+            value={item.value}
+            borderBottom="1px solid #bdbdbd"
+            _first={{ borderTop: "1px solid #bdbdbd" }}
+          >
+            <Accordion.ItemTrigger
+              width="100%"
+              padding="9px 12px"
+              fontSize="14px"
+              textAlign="left"
+              color="white"
+            >
+              {item.question}
+              <Accordion.ItemIndicator />
+            </Accordion.ItemTrigger>
 
-        <li>
-          <strong>
-            Q: What kind of support can customers expect from XYZ Company's
-            customer service team?
-          </strong>
-          <br />
-          A: At XYZ Company, customer satisfaction is our top priority. Our
-          dedicated support team is available 24/7 to address any inquiries or
-          concerns you may have. Whether you need assistance with product usage,
-          troubleshooting, or general information, our knowledgeable and
-          friendly customer service representatives are always ready to provide
-          prompt and effective support.
-        </li>
-
-        <li>
-          <strong>
-            Q: How does XYZ Company stay ahead of industry trends?
-          </strong>
-          <br />
-          A: XYZ Company stays at the forefront of industry trends through
-          continuous research and development. We invest heavily in staying
-          ahead of the curve, monitoring market dynamics, and actively seeking
-          feedback from our customers. By embracing innovation and staying
-          agile, we ensure that our products and services evolve to meet the
-          ever-changing needs of our dynamic customer base.
-        </li>
-
-        <li>
-          <strong>
-            Q: Can you tell us about XYZ Company's commitment to community
-            involvement?
-          </strong>
-          <br />
-          A: XYZ Company is deeply committed to giving back to the communities
-          we serve. We actively engage in philanthropic initiatives, supporting
-          local charities and community projects. Additionally, we encourage our
-          employees to participate in volunteer programs, fostering a culture of
-          social responsibility. By being actively involved in the community, we
-          aim to make a positive impact beyond the products and services we
-          offer.
-        </li>
-      </ul>
+            <Accordion.ItemContent>
+              <Accordion.ItemBody
+                padding="0 20px 12px"
+                fontSize="14px"
+                lineHeight="1.4"
+                color="white"
+              >
+                {item.answer}
+              </Accordion.ItemBody>
+            </Accordion.ItemContent>
+          </Accordion.Item>
+        ))}
+      </Accordion.Root>
     </section>
   );
 }
 
-export default FAQ;
+

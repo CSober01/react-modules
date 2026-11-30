@@ -1,4 +1,4 @@
-function Header() {
+export function Header() {
   return (
     <header>
       <nav>
@@ -22,4 +22,3 @@ function Header() {
   );
 }
 
-export default Header;
