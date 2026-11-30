@@ -22,8 +22,4 @@ function Header() {
   );
 }
 
-<<<<<<< HEAD
 export default Header;
-=======
-export default Header;
->>>>>>> 8ec219288801567ad50c099c989b47a0b5ffb8fc
