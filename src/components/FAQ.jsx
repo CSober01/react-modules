@@ -1,6 +1,6 @@
 import { Accordion } from "@chakra-ui/react";
 
-function FAQ() {
+export function FAQ() {
   const faqItems = [
     {
       value: "faq-1",
@@ -94,4 +94,4 @@ function FAQ() {
   );
 }
 
-export default FAQ;
+
