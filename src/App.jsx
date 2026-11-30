@@ -1,10 +1,9 @@
 import "./App.css";
-import "./components/Button.jsx";
-import "./components/FAQ.jsx"
-import "./components/Footer.jsx"
-import "./components/Header.jsx"
-import "./components/MainContent.jsx"
-import "./components/ProductSection.jsx"
+import FAQ from "./components/FAQ.jsx";
+import Footer from "./components/Footer.jsx";
+import Header from "./components/Header.jsx";
+import MainContent from "./components/MainContent.jsx";
+import ProductSection from "./components/ProductSection.jsx";
 
 function App() {
   return (
