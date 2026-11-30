@@ -1,6 +1,6 @@
 import Button from "./common/Button";
 
-function ProductSection() {
+export function ProductSection() {
   return (
     <section className="product-section">
       <div className="product-section-container">
@@ -39,4 +39,4 @@ function ProductSection() {
   );
 }
 
-export default ProductSection;
+

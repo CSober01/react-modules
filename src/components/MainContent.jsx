@@ -1,6 +1,6 @@
 import Button from "./common/Button";
 
-function MainContent() {
+export function MainContent() {
   return (
     <main>
       <div className="company-detail-left">
@@ -33,4 +33,4 @@ function MainContent() {
   );
 }
 
-export default MainContent;
+
